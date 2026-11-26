@@ -1,16 +1,21 @@
 #include <stdio.h>
 #include <unistd.h>
+#include <dirent.h>
 
 #include "gsh.h"
 
 char *builtin_str[] = {
-  "cd",
+  "nya",
+  "yap",
+  "meow",
   "help",
   "exit"
 };
 
 int (*builtin_func[])(char **) = {
   &gsh_cd,
+  &gsh_ls,
+  &gsh_echo,
   &gsh_help,
   &gsh_exit
 };
@@ -29,6 +34,44 @@ int gsh_cd(char **args)
       perror("gsh");
     }
   }
+  return 1;
+}
+
+int gsh_ls(char** args)
+{
+  DIR *dir_stream;
+
+  dir_stream = opendir(".");
+
+  struct dirent *dir_read;
+
+  if(dir_stream == NULL){
+    perror("gsh: error while opening directory \n");
+    return 1;
+  }
+  while((dir_read = readdir(dir_stream)) != NULL){
+    printf("%-15s\tbytes: %d\n", dir_read->d_name, dir_read->d_reclen);
+  }
+
+  if(closedir(dir_stream) == -1){
+    perror("gsh: cannot close directory stream\n");
+    return 1;
+  }
+
+  return 1;
+}
+
+int gsh_echo(char** args){
+  if(args[1] == NULL){
+    printf("");
+    return 1;
+  }
+  else {
+    printf("%s \n", args[1]);
+    return 1;
+  }
+
+
   return 1;
 }
 

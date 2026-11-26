@@ -13,8 +13,11 @@ int gsh_num_builtins(void);
 
 /* Built-in command implementations */
 int gsh_cd(char **args);
+int gsh_ls(char** args);
+int gsh_echo(char** args);
 int gsh_help(char **args);
 int gsh_exit(char **args);
+//int gsh_pwd(char **args);
 
 /* Shell loop and input parsing */
 void gsh_loop(void);
