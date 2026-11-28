@@ -7,6 +7,11 @@
 
 #include "gsh.h"
 
+struct text{
+  int* pos_x, pos_y;
+  int lines;
+};
+
 int gsh_launch(char **args)
 {
   pid_t pid, wpid;

@@ -1,3 +1,5 @@
+#define INIT_LENGTH = 256
+
 #include <stdio.h>
 #include <unistd.h>
 #include <dirent.h>
@@ -110,9 +112,6 @@ int gsh_echo(char** args){
     printf("%s \n", args[1]);
     return 1;
   }
-
-
-  return 1;
 }
 
 int gsh_help(char **args)
