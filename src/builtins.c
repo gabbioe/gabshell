@@ -1,12 +1,15 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <dirent.h>
+#include <sys/stat.h>
+#include <string.h>
 
 #include "gsh.h"
 
 char *builtin_str[] = {
   "nya",
   "yap",
+  "rub",
   "meow",
   "help",
   "exit"
@@ -15,6 +18,7 @@ char *builtin_str[] = {
 int (*builtin_func[])(char **) = {
   &gsh_cd,
   &gsh_ls,
+  &gsh_nano,
   &gsh_echo,
   &gsh_help,
   &gsh_exit
@@ -36,6 +40,42 @@ int gsh_cd(char **args)
   }
   return 1;
 }
+
+int gsh_nano(char** args)
+{
+  int* pos_x, pos_y;
+  int lines;
+
+  if(args[1] == NULL){
+    fprintf(stderr, "gsh: expected argument to \"rub\"\n");
+  } else {
+    char* fi = args[1]; 
+    struct stat buf;
+    if(stat(fi, &buf) == 0){
+      if((buf.st_mode & S_IFMT) == S_IFREG){
+      printf("awesome\n");
+      
+
+      gsh_nano_loop();
+
+      return 1;
+
+      }
+      else {
+      perror("gsh: rub can only be used with files.");
+      }
+    }
+    else{
+      perror("gsh: rub cannot access the argument");
+      return 1;
+    }
+    
+    
+  }
+  return 1;
+}
+
+
 
 int gsh_ls(char** args)
 {

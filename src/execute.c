@@ -3,6 +3,7 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <sys/ioctl.h>
 
 #include "gsh.h"
 
@@ -48,4 +49,28 @@ int gsh_execute(char **args)
   }
 
   return gsh_launch(args);
+}
+
+int kbhit(void)
+{
+  int k;
+  ioctl(STDIN_FILENO, FIONREAD, &k);
+  return (k);
+}
+
+void gsh_nano_loop(char* filename)
+{
+  FILE* fptr;
+  fptr = fopen(filename, "rw");
+  for(;;){
+    //if some key is pressed, then break
+    printf("nano looooooooooooooop\n");
+
+    sleep(1);
+    if(kbhit()){
+      getchar();
+      break;
+    }
+
+  }
 }
