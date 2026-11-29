@@ -1,4 +1,4 @@
-#define INIT_LENGTH = 256
+
 
 #include <stdio.h>
 #include <unistd.h>
@@ -45,9 +45,6 @@ int gsh_cd(char **args)
 
 int gsh_nano(char** args)
 {
-  int* pos_x, pos_y;
-  int lines;
-
   if(args[1] == NULL){
     fprintf(stderr, "gsh: expected argument to \"rub\"\n");
   } else {
@@ -58,7 +55,7 @@ int gsh_nano(char** args)
       printf("awesome\n");
       
 
-      gsh_nano_loop();
+      gsh_nano_loop(fi);
 
       return 1;
 

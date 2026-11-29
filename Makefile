@@ -1,6 +1,8 @@
 CC := cc
 CFLAGS := -Wall -Wextra -Iinclude
 
+LDLIBS := -lncurses
+
 SRC_DIR := src
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/gsh
@@ -13,7 +15,7 @@ OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c include/gsh.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c -o $@ $<

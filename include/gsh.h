@@ -28,7 +28,7 @@ char **gsh_split_line(char *line);
 /* Process launching and command dispatch */
 int gsh_launch(char **args);
 int gsh_execute(char **args);
-void gsh_nano_loop(void);
+void gsh_nano_loop(char* filename);
 int kbhit(void);
 
 #endif /* GSH_H */
