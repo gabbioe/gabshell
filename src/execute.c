@@ -14,7 +14,7 @@
 #include "gsh.h"
 
 
-struct text{
+struct TextWin{
   int *pos_x, *pos_y;
   int lines;
 };
@@ -73,22 +73,28 @@ int kbhit(void)
 void gsh_nano_loop(char* filename)
 {
   setlocale(LC_ALL, "");
+  int row, col;
+  int ch;
+
+  getmaxyx(stdscr, row, col);
   
   FILE* fptr;
-  fptr = fopen(filename, "r+");
+  //fptr = fopen(filename, "r+");
   initscr(); cbreak(); noecho(); keypad(stdscr, TRUE); clear();
-  for(;;){
+  while((ch = getch()) != 27){
     //if some key is pressed, then break
-    mvaddch(0, 1, '0');
+    //mvaddchstr(0, 3, "(\    /\ ");
+    
+    if(getch() == KEY_LEFT) printw( "ᓚᘏᗢ\n");
+    if(getch() == KEY_UP) printw( "awa");
+    //mvaddch(1, 1, 'x');
     // if(kbhit()){
     //   getchar();
     //   break;
     // }
+    flushinp();
     
-    if(getch() == KEY_DOWN){
-      endwin();
-      break;
-    }
 
   }
+  endwin();
 }
