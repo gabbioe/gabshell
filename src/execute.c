@@ -11,6 +11,7 @@
 #include <sys/ioctl.h>
 #include <locale.h>
 
+
 #include "gsh.h"
 
 
@@ -78,23 +79,65 @@ void gsh_nano_loop(char* filename)
 
   getmaxyx(stdscr, row, col);
   
-  FILE* fptr;
   //fptr = fopen(filename, "r+");
-  initscr(); cbreak(); noecho(); keypad(stdscr, TRUE); clear();
-  while((ch = getch()) != 27){
+  initscr(); 
+  cbreak(); 
+  char* words = 0;
+  bool flag = true;
+  //raw();
+  noecho(); keypad(stdscr, TRUE); clear();
+
+  FILE* fptr;
+  fptr = fopen(filename, "r");
+  fseek(fptr, 0, SEEK_END);
+
+  size_t sz = ftell(fptr);
+  fseek(fptr, 0, SEEK_SET);
+
+  char file_text[sz];
+
+  fgets(file_text, sz, fptr);
+
+  printw(file_text);
+  fclose(fptr);
+
+
+  while(flag){
     //if some key is pressed, then break
     //mvaddchstr(0, 3, "(\    /\ ");
+    //getch();
     
-    if(getch() == KEY_LEFT) printw( "ᓚᘏᗢ\n");
-    if(getch() == KEY_UP) printw( "awa");
+    switch (getch()){
+      case KEY_UP:
+        printw("ᓚᘏᗢ\n");
+        break;
+      case KEY_LEFT:
+        printw("awa");
+        break;
+      case 343:
+        printw(" \n");
+        break;
+      case 58:
+        printw(":");
+        break;
+      case 113:
+        flag = false;
+        break;
+    }
+    
     //mvaddch(1, 1, 'x');
     // if(kbhit()){
     //   getchar();
     //   break;
     // }
-    flushinp();
-    
+    //flushinp();
+    //intrflush(stdscr, FALSE);
 
   }
+  //fclose(fptr);
   endwin();
+}
+
+void gsh_nano_edit(void){
+
 }

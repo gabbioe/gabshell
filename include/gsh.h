@@ -29,6 +29,7 @@ char **gsh_split_line(char *line);
 int gsh_launch(char **args);
 int gsh_execute(char **args);
 void gsh_nano_loop(char* filename);
+void gsh_nano_edit(void);
 int kbhit(void);
 
 #endif /* GSH_H */
